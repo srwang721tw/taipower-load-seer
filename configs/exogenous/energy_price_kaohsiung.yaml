@@ -1,0 +1,4 @@
+instance_id: energy_price_kaohsiung
+connector: energy_price
+region: Kaohsiung
+params: {}

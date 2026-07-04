@@ -1,0 +1,6 @@
+adapter_name: informer
+params:
+  horizon: 24
+  input_size: 168
+  max_steps: 50
+tier: gpu

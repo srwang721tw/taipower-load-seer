@@ -1,0 +1,4 @@
+instance_id: solar_irradiance_yunlin
+connector: solar_irradiance
+region: Yunlin
+params: {}

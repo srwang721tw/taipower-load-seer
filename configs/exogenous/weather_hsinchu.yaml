@@ -1,0 +1,4 @@
+instance_id: weather_hsinchu
+connector: weather
+region: Hsinchu
+params: {}

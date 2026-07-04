@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+.env
+
+# uv
+uv.lock.bak
+
+# Data (regenerated via `load-seer generate-synthetic` or fetched via connectors)
+data/raw/*
+data/external/*
+data/synthetic/*
+data/processed/*
+!data/raw/.gitkeep
+!data/external/.gitkeep
+!data/synthetic/.gitkeep
+!data/processed/.gitkeep
+
+# Experiment tracking / artifacts
+mlruns/*
+!mlruns/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/

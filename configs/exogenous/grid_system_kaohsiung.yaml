@@ -1,0 +1,4 @@
+instance_id: grid_system_kaohsiung
+connector: grid_system
+region: Kaohsiung
+params: {}

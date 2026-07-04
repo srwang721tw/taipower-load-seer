@@ -1,0 +1,4 @@
+instance_id: weather_tainan
+connector: weather
+region: Tainan
+params: {}

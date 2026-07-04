@@ -1,0 +1,11 @@
+target_id: kaohsiung_steel_consumption
+metadata:
+  target_id: kaohsiung_steel_consumption
+  kind: consumption
+  region: Kaohsiung
+  subtype: steel
+  unit: MWh
+  timezone: Asia/Taipei
+source: synthetic
+synthetic_profile: kaohsiung_steel_consumption
+history_months: 6

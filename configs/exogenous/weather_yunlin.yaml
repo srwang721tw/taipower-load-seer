@@ -1,0 +1,4 @@
+instance_id: weather_yunlin
+connector: weather
+region: Yunlin
+params: {}

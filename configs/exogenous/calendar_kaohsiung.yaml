@@ -1,0 +1,4 @@
+instance_id: calendar_kaohsiung
+connector: calendar
+region: Kaohsiung
+params: {}

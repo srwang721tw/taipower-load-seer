@@ -1,0 +1,4 @@
+instance_id: weather_kaohsiung
+connector: weather
+region: Kaohsiung
+params: {}

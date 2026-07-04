@@ -1,0 +1,63 @@
+experiment_name: demo_semiconductor_chronos
+mlflow_experiment_name: taipower-load-seer-demo
+target:
+  target_id: hsinchu_semiconductor_consumption
+  metadata:
+    target_id: hsinchu_semiconductor_consumption
+    kind: consumption
+    region: Hsinchu
+    subtype: semiconductor
+    unit: MWh
+    timezone: Asia/Taipei
+  source: synthetic
+  synthetic_profile: hsinchu_semiconductor_consumption
+  history_months: 6
+exogenous:
+  - instance_ref: exogenous/weather_hsinchu.yaml
+    variables: [temperature]
+    weight: 0.3
+    normalization: zscore
+  - instance_ref: exogenous/macroeconomic_hsinchu.yaml
+    variables: [industrial_production_index]
+    weight: 1.0
+    normalization: zscore
+  - instance_ref: exogenous/calendar_hsinchu.yaml
+    variables: [is_holiday, is_weekend]
+    weight: 1.0
+    normalization: none
+  - instance_ref: exogenous/air_quality_hsinchu.yaml
+    variables: [aqi]
+    weight: 0.1
+    normalization: zscore
+exogenous_provider:
+  - variable: temperature
+    backend: forecast_api
+  - variable: industrial_production_index
+    backend: auxiliary_model
+  - variable: is_holiday
+    backend: climatology
+    backend_params:
+      strategy: same_hour_last_week
+  - variable: is_weekend
+    backend: climatology
+    backend_params:
+      strategy: same_hour_last_week
+  - variable: aqi
+    backend: climatology
+    backend_params:
+      strategy: hourly_climatology_mean
+model:
+  adapter_name: chronos_bolt
+  params:
+    model_name: amazon/chronos-bolt-tiny
+    device: cpu
+  tier: cpu
+split:
+  strategy: chronological_holdout
+  horizon: 24
+  context_length: 168
+tuning:
+  enabled: false
+  n_trials: 1
+  metric: mase
+  direction: minimize

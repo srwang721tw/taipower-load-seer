@@ -1,0 +1,4 @@
+instance_id: air_quality_hsinchu
+connector: air_quality
+region: Hsinchu
+params: {}

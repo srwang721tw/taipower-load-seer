@@ -1,0 +1,51 @@
+experiment_name: demo_renewable_chronos
+mlflow_experiment_name: taipower-load-seer-demo
+target:
+  target_id: yunlin_renewable_total
+  metadata:
+    target_id: yunlin_renewable_total
+    kind: generation
+    region: Yunlin
+    subtype: renewable
+    unit: MW
+    timezone: Asia/Taipei
+  source: synthetic
+  synthetic_profile: yunlin_renewable_total
+  history_months: 6
+exogenous:
+  - instance_ref: exogenous/solar_irradiance_yunlin.yaml
+    variables: [ghi]
+    weight: 1.0
+    normalization: zscore
+  - instance_ref: exogenous/weather_yunlin.yaml
+    variables: [wind_speed]
+    weight: 1.0
+    normalization: zscore
+  - instance_ref: exogenous/typhoon_yunlin.yaml
+    variables: [typhoon_warning_level]
+    weight: 1.0
+    normalization: none
+exogenous_provider:
+  - variable: ghi
+    backend: forecast_api
+  - variable: wind_speed
+    backend: forecast_api
+  - variable: typhoon_warning_level
+    backend: climatology
+    backend_params:
+      strategy: same_hour_last_week
+model:
+  adapter_name: chronos_bolt
+  params:
+    model_name: amazon/chronos-bolt-tiny
+    device: cpu
+  tier: cpu
+split:
+  strategy: chronological_holdout
+  horizon: 24
+  context_length: 168
+tuning:
+  enabled: false
+  n_trials: 1
+  metric: mase
+  direction: minimize

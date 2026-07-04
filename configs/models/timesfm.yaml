@@ -1,0 +1,5 @@
+adapter_name: timesfm
+params:
+  checkpoint: google/timesfm-2.0-500m-pytorch
+  horizon: 24
+tier: gpu

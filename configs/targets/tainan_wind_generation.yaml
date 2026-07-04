@@ -1,0 +1,11 @@
+target_id: tainan_wind_generation
+metadata:
+  target_id: tainan_wind_generation
+  kind: generation
+  region: Tainan
+  subtype: wind
+  unit: MW
+  timezone: Asia/Taipei
+source: synthetic
+synthetic_profile: tainan_wind_generation
+history_months: 6

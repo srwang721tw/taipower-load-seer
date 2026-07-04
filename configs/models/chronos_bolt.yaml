@@ -1,0 +1,5 @@
+adapter_name: chronos_bolt
+params:
+  model_name: amazon/chronos-bolt-tiny
+  device: cpu
+tier: cpu

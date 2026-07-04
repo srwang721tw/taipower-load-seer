@@ -1,0 +1,4 @@
+instance_id: macroeconomic_kaohsiung
+connector: macroeconomic
+region: Kaohsiung
+params: {}

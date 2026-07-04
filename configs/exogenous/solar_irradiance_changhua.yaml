@@ -1,0 +1,4 @@
+instance_id: solar_irradiance_changhua
+connector: solar_irradiance
+region: Changhua
+params: {}

@@ -1,0 +1,4 @@
+instance_id: calendar_hsinchu
+connector: calendar
+region: Hsinchu
+params: {}

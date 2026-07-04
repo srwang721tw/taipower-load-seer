@@ -1,0 +1,5 @@
+adapter_name: moirai_moe
+params:
+  checkpoint: Salesforce/moirai-moe-1.0-R-small
+  context_length: 200
+tier: gpu

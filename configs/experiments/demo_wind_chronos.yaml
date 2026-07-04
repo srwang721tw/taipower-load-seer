@@ -1,0 +1,55 @@
+experiment_name: demo_wind_chronos
+mlflow_experiment_name: taipower-load-seer-demo
+target:
+  target_id: tainan_wind_generation
+  metadata:
+    target_id: tainan_wind_generation
+    kind: generation
+    region: Tainan
+    subtype: wind
+    unit: MW
+    timezone: Asia/Taipei
+  source: synthetic
+  synthetic_profile: tainan_wind_generation
+  history_months: 6
+exogenous:
+  - instance_ref: exogenous/weather_tainan.yaml
+    variables: [wind_speed, temperature]
+    weight: 1.0
+    normalization: zscore
+  - instance_ref: exogenous/marine_tainan.yaml
+    variables: [wave_height]
+    weight: 1.0
+    normalization: zscore
+  - instance_ref: exogenous/typhoon_tainan.yaml
+    variables: [typhoon_warning_level]
+    weight: 1.0
+    normalization: none
+exogenous_provider:
+  - variable: wind_speed
+    backend: forecast_api
+  - variable: temperature
+    backend: forecast_api
+  - variable: wave_height
+    backend: climatology
+    backend_params:
+      strategy: same_hour_last_week
+  - variable: typhoon_warning_level
+    backend: climatology
+    backend_params:
+      strategy: same_hour_last_week
+model:
+  adapter_name: chronos_bolt
+  params:
+    model_name: amazon/chronos-bolt-tiny
+    device: cpu
+  tier: cpu
+split:
+  strategy: chronological_holdout
+  horizon: 24
+  context_length: 168
+tuning:
+  enabled: false
+  n_trials: 1
+  metric: mase
+  direction: minimize

@@ -1,0 +1,47 @@
+experiment_name: demo_solar_chronos
+mlflow_experiment_name: taipower-load-seer-demo
+target:
+  target_id: changhua_solar_generation
+  metadata:
+    target_id: changhua_solar_generation
+    kind: generation
+    region: Changhua
+    subtype: solar
+    unit: MW
+    timezone: Asia/Taipei
+  source: synthetic
+  synthetic_profile: changhua_solar_generation
+  history_months: 6
+exogenous:
+  - instance_ref: exogenous/solar_irradiance_changhua.yaml
+    variables: [ghi]
+    weight: 1.0
+    normalization: zscore
+  - instance_ref: exogenous/weather_changhua.yaml
+    variables: [temperature, precipitation]
+    weight: 1.0
+    normalization: zscore
+exogenous_provider:
+  - variable: ghi
+    backend: forecast_api
+  - variable: temperature
+    backend: forecast_api
+  - variable: precipitation
+    backend: climatology
+    backend_params:
+      strategy: same_hour_last_week
+model:
+  adapter_name: chronos_bolt
+  params:
+    model_name: amazon/chronos-bolt-tiny
+    device: cpu
+  tier: cpu
+split:
+  strategy: chronological_holdout
+  horizon: 24
+  context_length: 168
+tuning:
+  enabled: false
+  n_trials: 1
+  metric: mase
+  direction: minimize

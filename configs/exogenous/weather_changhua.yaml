@@ -1,0 +1,4 @@
+instance_id: weather_changhua
+connector: weather
+region: Changhua
+params: {}

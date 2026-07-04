@@ -1,0 +1,6 @@
+adapter_name: patchtst
+params:
+  horizon: 24
+  input_size: 168
+  max_steps: 50
+tier: gpu

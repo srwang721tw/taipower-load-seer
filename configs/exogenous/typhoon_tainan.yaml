@@ -1,0 +1,4 @@
+instance_id: typhoon_tainan
+connector: typhoon
+region: Tainan
+params: {}

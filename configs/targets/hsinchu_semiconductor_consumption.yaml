@@ -1,0 +1,11 @@
+target_id: hsinchu_semiconductor_consumption
+metadata:
+  target_id: hsinchu_semiconductor_consumption
+  kind: consumption
+  region: Hsinchu
+  subtype: semiconductor
+  unit: MWh
+  timezone: Asia/Taipei
+source: synthetic
+synthetic_profile: hsinchu_semiconductor_consumption
+history_months: 6

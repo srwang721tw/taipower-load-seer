@@ -1,0 +1,11 @@
+target_id: yunlin_renewable_total
+metadata:
+  target_id: yunlin_renewable_total
+  kind: generation
+  region: Yunlin
+  subtype: renewable
+  unit: MW
+  timezone: Asia/Taipei
+source: synthetic
+synthetic_profile: yunlin_renewable_total
+history_months: 6
